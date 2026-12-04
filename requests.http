@@ -1,0 +1,58 @@
+### Запросы для проверки. Visual Studio открывает .http нативно,
+### VS Code — с расширением REST Client. Порядок — как в таблице задания.
+### После каждого изменения проверь таблицу в PostgreSQL:
+###   SELECT * FROM products ORDER BY id;
+
+@host = http://localhost:8080
+
+### Список товаров из PostgreSQL
+GET {{host}}/products
+
+### Информация о товаре 1
+GET {{host}}/products/1
+
+### 201 — товар добавлен
+POST {{host}}/products
+Content-Type: application/json
+
+{
+  "name": "Клавиатура Logitech K120",
+  "category": "Electronics",
+  "price": 8990,
+  "quantity": 40
+}
+
+### Цена и количество обновлены
+PUT {{host}}/products/1
+Content-Type: application/json
+
+{
+  "price": 379990,
+  "quantity": 10
+}
+
+### 204 — товар удалён
+DELETE {{host}}/products/1
+
+### Товары категории Electronics
+GET {{host}}/products?category=Electronics
+
+### 404 — товара нет
+GET {{host}}/products/999
+
+### 400 — отрицательная цена
+POST {{host}}/products
+Content-Type: application/json
+
+{
+  "name": "Тестовый товар",
+  "category": "Test",
+  "price": -100,
+  "quantity": 1
+}
+
+### 400 — некорректный ID
+GET {{host}}/products/abc
+
+### Главная
+GET {{host}}/
